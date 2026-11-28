@@ -2,6 +2,15 @@
   "$schema": "https://turborepo.com/schema.json",
   "ui": "tui",
   "globalDependencies": ["biome.json", "bunfig.toml"],
+  "globalPassThroughEnv": [
+    "ANDROID_HOME",
+    "ANDROID_SDK_ROOT",
+    "ANDROID_USER_HOME",
+    "ANDROID_AVD_HOME",
+    "ANDROID_EMULATOR_HOME",
+    "JAVA_HOME",
+    "DEVELOPER_DIR"
+  ],
   "tasks": {
     "lint": {
       "inputs": ["$TURBO_DEFAULT$"]
