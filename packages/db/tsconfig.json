@@ -1,0 +1,7 @@
+{
+  "extends": "@repo/tsconfig/react-native.json",
+  "compilerOptions": {
+    "types": ["jest", "node"]
+  },
+  "include": ["src"]
+}

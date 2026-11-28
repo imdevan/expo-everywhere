@@ -1,0 +1,7 @@
+{
+  "$comment": "App identity in one place. `bun run rename` rewrites this file and the Tauri config.",
+  "name": "Counter",
+  "slug": "expo-expo",
+  "scheme": "expoexpo",
+  "bundleId": "com.example.expoexpo"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "root": true,
+  "extends": ["@repo/lint-config/biome"],
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/.expo",
+      "!**/.turbo",
+      "!**/coverage",
+      "!apps/native/ios",
+      "!apps/native/android",
+      "!apps/desktop/src-tauri/target",
+      "!apps/desktop/src-tauri/gen",
+      "!**/expo-env.d.ts",
+      "!**/*.lock",
+      "!**/*.md",
+      "!**/assets"
+    ]
+  },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true }
+}

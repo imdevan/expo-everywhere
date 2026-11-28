@@ -1,0 +1,10 @@
+export type { Database } from '@nozbe/watermelondb';
+export { createAdapter } from './adapter';
+export * from './backup';
+export * from './collections';
+export { createDatabase } from './database';
+export { migrations } from './migrations';
+export * from './models';
+export * from './repository';
+export * from './schema';
+export * from './settings';

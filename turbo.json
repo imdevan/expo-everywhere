@@ -1,0 +1,48 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "globalDependencies": ["biome.json", "bunfig.toml"],
+  "tasks": {
+    "lint": {
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
+    "test": {
+      "dependsOn": ["^typecheck"],
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "export:web": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "!ios/**", "!android/**"],
+      "outputs": ["dist/**"]
+    },
+    "desktop#build": {
+      "dependsOn": ["native#export:web"],
+      "inputs": ["$TURBO_DEFAULT$", "!src-tauri/target/**"],
+      "outputs": ["src-tauri/target/release/bundle/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:ios": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:android": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:web": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

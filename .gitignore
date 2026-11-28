@@ -1,0 +1,33 @@
+node_modules/
+.turbo/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+.env*.local
+
+# Expo
+.expo/
+web-build/
+expo-env.d.ts
+apps/native/ios/
+apps/native/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Tauri / Rust
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/schemas/
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Store credentials
+google-play-service-account.json

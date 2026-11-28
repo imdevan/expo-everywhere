@@ -1,0 +1,106 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import {
+  ListItem,
+  Page,
+  Section,
+  SegmentedControl,
+  type ThemePreference,
+  useTheme,
+  useThemePreference,
+} from '@repo/ui';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { ActivityIndicator } from 'react-native';
+
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { useDataManagement } from '@/hooks/useDataManagement';
+import { tap } from '@/lib/haptics';
+
+const themeOptions = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+] as const satisfies readonly { value: ThemePreference; label: string }[];
+
+export default function SettingsScreen() {
+  const { colors } = useTheme();
+  const { preference, setPreference } = useThemePreference();
+  const { busy, exportToFile, importFromFile, clear } = useDataManagement();
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  const icon = (name: React.ComponentProps<typeof Ionicons>['name'], color = colors.textMuted) => (
+    <Ionicons name={name} size={20} color={color} />
+  );
+  const spinner = (kind: typeof busy) =>
+    busy === kind ? <ActivityIndicator color={colors.textMuted} /> : undefined;
+
+  return (
+    <Page title="Settings">
+      <Section title="Appearance" description="System follows your device's light/dark setting.">
+        <SegmentedControl
+          accessibilityLabel="Theme"
+          value={preference}
+          options={themeOptions}
+          onChange={(next) => {
+            tap('light');
+            setPreference(next);
+          }}
+        />
+      </Section>
+
+      <Section title="Data" description="Everything is stored on this device only." variant="list">
+        <ListItem
+          title="Export data"
+          subtitle="Save a JSON backup of all counters and history"
+          left={icon('share-outline')}
+          right={spinner('export')}
+          disabled={busy !== null}
+          onPress={exportToFile}
+        />
+        <ListItem
+          title="Import data"
+          subtitle="Replace current data with a backup file"
+          left={icon('download-outline')}
+          right={spinner('import')}
+          disabled={busy !== null}
+          onPress={importFromFile}
+        />
+        <ListItem
+          title="Clear all data"
+          subtitle="Delete every counter and event"
+          left={icon('trash-outline', colors.danger)}
+          destructive
+          disabled={busy !== null}
+          accessibilityHint="Asks for confirmation"
+          onPress={() => {
+            tap('warning');
+            setConfirmClear(true);
+          }}
+        />
+      </Section>
+
+      <Section variant="list">
+        <ListItem
+          title="About"
+          left={icon('information-circle-outline')}
+          chevron
+          onPress={() => router.navigate('/about')}
+        />
+      </Section>
+
+      <ConfirmDialog
+        visible={confirmClear}
+        title="Clear all data?"
+        message="This permanently deletes your count and its history from this device. Export a backup first if you want to keep it."
+        confirmLabel="Clear data"
+        destructive
+        busy={busy === 'clear'}
+        onCancel={() => setConfirmClear(false)}
+        onConfirm={() => {
+          setConfirmClear(false);
+          void clear();
+        }}
+      />
+    </Page>
+  );
+}

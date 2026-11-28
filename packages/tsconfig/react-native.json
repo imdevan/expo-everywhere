@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ESNext", "DOM"],
+    "types": ["react-native", "jest"],
+    "customConditions": ["react-native"],
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false
+  }
+}

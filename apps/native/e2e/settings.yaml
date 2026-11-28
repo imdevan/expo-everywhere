@@ -1,0 +1,11 @@
+appId: com.example.expoexpo
+---
+- launchApp
+- tapOn: "Settings"
+- tapOn: "Dark"
+- tapOn: "Light"
+- tapOn: "System"
+- tapOn: "Clear all data. Delete every counter and event"
+- assertVisible: "Clear all data?"
+- tapOn: "Clear data"
+- assertVisible: "All data cleared"

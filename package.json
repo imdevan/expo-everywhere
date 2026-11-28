@@ -1,0 +1,36 @@
+{
+  "name": "expo-expo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": ">=22",
+    "bun": ">=1.3"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:ios": "turbo run dev:ios --filter=native",
+    "dev:android": "turbo run dev:android --filter=native",
+    "dev:web": "turbo run dev:web --filter=native",
+    "dev:desktop": "turbo run dev --filter=desktop",
+    "build": "turbo run build",
+    "build:desktop": "turbo run build --filter=desktop",
+    "export:web": "turbo run export:web --filter=native",
+    "lint": "turbo run lint",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check": "turbo run lint typecheck test",
+    "version:set": "bun scripts/set-version.ts",
+    "rename": "bun scripts/rename.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@repo/lint-config": "workspace:*",
+    "turbo": "^2.11.13"
+  }
+}
