@@ -1,0 +1,4 @@
+# Toolchain for contributors using mise (https://mise.jdx.dev).
+# React Native Android builds require JDK 17.
+[tools]
+java = "temurin-17"
