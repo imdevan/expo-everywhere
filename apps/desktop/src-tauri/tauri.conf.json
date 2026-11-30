@@ -7,8 +7,8 @@
     "devUrl": "http://localhost:8081",
     "frontendDist": "../../native/dist",
     "beforeDevCommand": {
-      "script": "bunx expo start --web --port 8081",
-      "cwd": "../native",
+      "script": "bunx expo start --port 8081",
+      "cwd": "../../native",
       "wait": false
     }
   },
