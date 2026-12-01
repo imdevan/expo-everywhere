@@ -186,7 +186,7 @@ function NavButton({
       }
     >
       <Ionicons name={isFocused ? activeIcon : icon} size={wide ? 20 : 24} color={color} />
-      <Text variant={wide ? 'label' : 'caption'} style={{ color }}>
+      <Text variant={wide ? 'label' : 'caption'} style={{ color, textDecorationLine: 'none' }}>
         {label}
       </Text>
     </Pressable>
@@ -197,11 +197,17 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   slot: { flex: 1 },
   sidebar: { borderRightWidth: StyleSheet.hairlineWidth },
-  sideItem: { flexDirection: 'row', alignItems: 'center' },
+  sideItem: { flexDirection: 'row', alignItems: 'center', textDecorationLine: 'none' },
   bottomBar: {
     flexDirection: 'row',
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: 6,
   },
-  tabItem: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  tabItem: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 2,
+    textDecorationLine: 'none',
+  },
 });
