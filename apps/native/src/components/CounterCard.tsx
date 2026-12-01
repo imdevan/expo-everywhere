@@ -1,7 +1,12 @@
 import { Button, Card, Row, Stack, Text, useTheme } from '@repo/ui';
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { tap } from '@/lib/haptics';
 
@@ -17,6 +22,30 @@ export function CounterCard({ value, onIncrement, onDecrement }: CounterCardProp
   const direction = value >= previous.current ? 'up' : 'down';
   previous.current = value;
 
+  // Animate one persistent view instead of remounting it per value: a remount
+  // paints one frame at full opacity before an `entering` animation starts,
+  // which flickers on web/Tauri.
+  const progress = useSharedValue(1);
+  const offset = useSharedValue(0);
+  const isFirst = useRef(true);
+  useLayoutEffect(() => {
+    if (isFirst.current) {
+      isFirst.current = false;
+      return;
+    }
+    progress.value = 0;
+    offset.value = direction === 'up' ? 25 : -25;
+    progress.value = withTiming(1, { duration: 320 });
+    // Heavy, well-damped spring: slow to start, settles without bouncing.
+    offset.value = withSpring(0, { mass: 1.4, stiffness: 120, damping: 22 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: progress.value,
+    transform: [{ translateY: offset.value }],
+  }));
+
   return (
     <Card padding={6}>
       <Stack gap={6} align="center">
@@ -31,10 +60,7 @@ export function CounterCard({ value, onIncrement, onDecrement }: CounterCardProp
           accessibilityLabel={`Count: ${value}`}
           accessibilityLiveRegion="polite"
         >
-          <Animated.View
-            key={value}
-            entering={(direction === 'up' ? FadeInDown : FadeInUp).duration(160).springify()}
-          >
+          <Animated.View style={animatedStyle}>
             <Text
               variant="display"
               tabular
