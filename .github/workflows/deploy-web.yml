@@ -1,0 +1,55 @@
+name: Deploy web (GitHub Pages)
+
+# One-time setup: Settings → Pages → Source: "GitHub Actions". See docs/web.md.
+on:
+  push:
+    branches: [main]
+    tags: ["web-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; let an in-progress deploy finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Pages settings
+        id: pages
+        uses: actions/configure-pages@v5
+      - run: bun install --frozen-lockfile
+      - name: Build
+        run: bun run build:web
+        env:
+          # Override with repo variables (Settings → Secrets and variables → Actions → Variables),
+          # e.g. WEB_BASE_URL="/" for a custom domain. Defaults come from the Pages config:
+          # `/<repo>` and `https://<owner>.github.io`, or `''` and your custom domain.
+          WEB_BASE_URL: ${{ vars.WEB_BASE_URL || steps.pages.outputs.base_path }}
+          WEB_SITE_URL: ${{ vars.WEB_SITE_URL || steps.pages.outputs.origin }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
