@@ -8,7 +8,7 @@ import { schema } from './schema';
  * Web / Tauri desktop: LokiJS persisted to IndexedDB.
  * In environments without IndexedDB (Node tests) it falls back to in-memory.
  */
-export function createAdapter(dbName = 'app'): DatabaseAdapter {
+export function createAdapter(dbName: string): DatabaseAdapter {
   const hasIndexedDB = typeof globalThis.indexedDB !== 'undefined';
   return new LokiJSAdapter({
     dbName,

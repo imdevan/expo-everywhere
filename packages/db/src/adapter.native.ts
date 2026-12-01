@@ -5,7 +5,7 @@ import { migrations } from './migrations';
 import { schema } from './schema';
 
 /** iOS / Android: SQLite with JSI for synchronous, fast native access. */
-export function createAdapter(dbName = 'app'): DatabaseAdapter {
+export function createAdapter(dbName: string): DatabaseAdapter {
   return new SQLiteAdapter({
     dbName,
     schema,
