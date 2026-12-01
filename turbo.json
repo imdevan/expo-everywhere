@@ -32,10 +32,27 @@
       "inputs": ["$TURBO_DEFAULT$", "!ios/**", "!android/**"],
       "outputs": ["dist/**"]
     },
+    "native#export:pages": {
+      "dependsOn": ["^build"],
+      "env": ["WEB_BASE_URL"],
+      "inputs": ["$TURBO_DEFAULT$", "!ios/**", "!android/**"],
+      "outputs": ["dist-pages/**"]
+    },
     "desktop#build": {
       "dependsOn": ["native#export:web"],
       "inputs": ["$TURBO_DEFAULT$", "!src-tauri/target/**"],
       "outputs": ["src-tauri/target/release/bundle/**"]
+    },
+    "web#build": {
+      "dependsOn": ["native#export:pages"],
+      "env": ["WEB_BASE_URL", "WEB_SITE_URL"],
+      "outputs": ["dist/**"]
+    },
+    "web#preview": {
+      "dependsOn": ["build"],
+      "env": ["WEB_BASE_URL", "WEB_SITE_URL", "PORT"],
+      "cache": false,
+      "persistent": true
     },
     "dev": {
       "cache": false,
