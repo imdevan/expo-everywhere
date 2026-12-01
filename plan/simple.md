@@ -22,4 +22,6 @@ page, and layout containers for responsive nested page content.
 
 the "meat" of the template application should be a simple, aestehic counter with +1 -1 buttons. this is simply to demonstrate the watermelon db data saving.
 
+the only controls should be -1, +1. the only thing saved should be settings, and counter value
+
 include an about page.

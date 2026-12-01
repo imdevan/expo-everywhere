@@ -38,7 +38,7 @@ Breakdown of `plan/simple.md`. Open questions and design discussion live in `pla
 
 ## Feature 3: Theming (light / dark / system)
 - [x] 3.1 Theme tokens
-- [x] 3.1.1 Define the color palette for light and dark, including the git-style heatmap scale
+- [x] 3.1.1 Define the color palette for light and dark
 - [x] 3.1.2 Define spacing, radius, typography, and breakpoint tokens
 - [x] 3.1.3 Choose the styling approach **(Q3)**
 - [x] 3.2 Theme provider
@@ -56,7 +56,7 @@ Breakdown of `plan/simple.md`. Open questions and design discussion live in `pla
 - [x] 4.1.1 Add a `useBreakpoint()` hook built on `useWindowDimensions` (sm / md / lg / xl)
 - [x] 4.1.2 Add helpers for responsive values, e.g. `{ base, md, lg }`
 - [x] 4.2 Containers
-- [x] 4.2.1 `Page`: safe area, scroll, max content width, consistent padding
+<!-- - [x] 4.2.1 `Page`: safe area, scroll, max content width, consistent padding -->
 - [x] 4.2.2 `Layout`: shell that switches between tab bar and sidebar
 - [x] 4.2.3 `Section` / `Stack` / `Row` / `Grid`: nested layout primitives that respond to breakpoints
 - [x] 4.2.4 Check that nesting works, e.g. a Page holding a Grid of Sections holding Rows
