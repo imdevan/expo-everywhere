@@ -182,3 +182,37 @@ Breakdown of `plan/simple.md`. Open questions and design discussion live in `pla
 - [x] 12.3 Verification
 - [ ] 12.3.1 Manual QA matrix: iOS, Android, macOS, Windows, Linux × light and dark × narrow and wide — checklist in docs/qa.md; not yet executed
 - [ ] 12.3.2 Confirm the app works fully offline: airplane mode and no network permissions on desktop — enforced by config (no INTERNET perm in prod Android, CSP + no network plugins on desktop); device check pending
+
+## Feature 13: Web app (GitHub Pages)
+Pass the deploy settings as env vars (e.g. `WEB_BASE_URL=/expo-expo`, `WEB_SITE_URL=https://<user>.github.io`) and don't hardcode them, so forks and custom domains work.
+- [ ] 13.1 Unique DB name
+- [ ] 13.1.1 Give the web IndexedDB a unique name instead of `'app'
+- [ ] 13.2 Scaffold `apps/web`
+- [ ] 13.2.1 Create `apps/web` to build and package the web deploy from `native#export:web` (Turbo `web#build` depends on it)
+- [ ] 13.2.2 Make `experiments.baseUrl` env-driven in `app.config.ts`: empty for Tauri, `WEB_BASE_URL` for Pages
+- [ ] 13.2.3 Keep the Tauri export and the Pages export separate, so a base-path build never ends up in `frontendDist`
+- [ ] 13.3 PWA
+- [ ] 13.3.1 Web app manifest: name, short_name, icons (192/512 + maskable), theme/background colors (light/dark), `start_url`/`scope` from base URL, `display: standalone`
+- [ ] 13.3.2 Service worker (Workbox `generateSW` or similar) that precaches the whole export so the app works offline after the first visit
+- [ ] 13.3.3 Register the SW only in a browser (`!isTauri()`), scoped to the base URL
+- [ ] 13.3.4 Update flow: detect a new SW version and show a "reload to update" prompt
+- [ ] 13.3.5 Link the manifest, `theme-color`, apple-touch-icon, and iOS standalone meta in the HTML head
+- [ ] 13.4 GitHub Pages specifics
+- [ ] 13.4.1 SPA fallback: copy `index.html` to `404.html` so deep links and refreshes work
+- [ ] 13.4.2 Add `.nojekyll` so `_expo/` gets served
+- [ ] 13.4.3 Check that every asset, font, and favicon path respects the base URL
+- [ ] 13.5 Production hardening
+- [ ] 13.5.1 SEO/meta: title, description, Open Graph/Twitter tags, canonical URL from `WEB_SITE_URL`
+- [ ] 13.5.2 CSP via `<meta>` (Pages can't set headers), matching the desktop's no-network policy where possible
+- [ ] 13.5.3 Ask for `navigator.storage.persist()` so the browser doesn't evict IndexedDB data
+- [ ] 13.5.4 Point users to export/backup in the UI, since data lives only in this browser
+- [ ] 13.5.5 `robots.txt` (and a sitemap if useful)
+- [ ] 13.6 Deploy pipeline
+- [ ] 13.6.1 `.github/workflows/deploy-web.yml`: build with env vars, `actions/upload-pages-artifact` + `actions/deploy-pages`, triggered on `main` / `web-v*` tag
+- [ ] 13.6.2 Enable Pages (source: GitHub Actions) in repo settings and add the git remote
+- [ ] 13.6.3 Root scripts: `dev:web`, `build:web`, `preview:web` (serve `dist` under the base path locally)
+- [ ] 13.7 Verification
+- [ ] 13.7.1 Lighthouse PWA/perf pass; installable on desktop Chrome and Android; Add to Home Screen on iOS
+- [ ] 13.7.2 Offline check: load once, go offline, reload, and confirm the app and data still work
+- [ ] 13.7.3 Deep-link refresh works on `WEB_BASE_URL/settings` and `WEB_BASE_URL/about`
+- [ ] 13.7.4 Docs: `docs/web.md` (env vars, deploy, custom domain, where data lives)
