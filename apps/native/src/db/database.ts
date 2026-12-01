@@ -16,4 +16,16 @@ const dbName = Platform.OS === 'web' ? `${app.slug}-db` : 'app';
  * SQLite (+JSI) on iOS/Android via `adapter.native.ts`, LokiJS + IndexedDB on
  * web and in the Tauri desktop app via `adapter.ts`.
  */
-export const database = createDatabase(createAdapter(dbName));
+/**
+ * Dev fast-refresh re-evaluates this module, which would open a second
+ * connection to the same IndexedDB while the first is still open (LokiJS then
+ * tries to delete/recreate the database and is "blocked"). Keep a single
+ * instance on `globalThis` so reloads reuse it and never touch the data.
+ */
+const globalWithDb = globalThis as typeof globalThis & {
+  __appDatabase?: ReturnType<typeof createDatabase>;
+};
+
+export const database = (globalWithDb.__appDatabase ??= createDatabase(
+  createAdapter(dbName),
+));
