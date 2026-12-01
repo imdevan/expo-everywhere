@@ -15,12 +15,19 @@ import { ActivityIndicator } from 'react-native';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { useDataManagement } from '@/hooks/useDataManagement';
 import { tap } from '@/lib/haptics';
+import { isBrowser } from '@/lib/pwa';
 
 const themeOptions = [
   { value: 'system', label: 'System' },
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
 ] as const satisfies readonly { value: ThemePreference; label: string }[];
+
+/** In a browser, data lives only in this browser's site storage — nudge people to back it up. */
+const dataDescription = () =>
+  isBrowser()
+    ? 'Everything is stored in this browser only. Clearing site data or switching browsers loses it, so export a backup now and then.'
+    : 'Everything is stored on this device only.';
 
 export default function SettingsScreen() {
   const { colors } = useTheme();
@@ -48,7 +55,7 @@ export default function SettingsScreen() {
         />
       </Section>
 
-      <Section title="Data" description="Everything is stored on this device only." variant="list">
+      <Section title="Data" description={dataDescription()} variant="list">
         <ListItem
           title="Export data"
           subtitle="Save a JSON backup of all counters and history"

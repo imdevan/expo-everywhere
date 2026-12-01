@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppShell } from '@/components/AppShell';
 import { ThemeChrome } from '@/components/ThemeChrome';
+import { WebAppLifecycle } from '@/components/WebAppLifecycle';
 import { AppProviders } from '@/providers/AppProviders';
 
 void SplashScreen.preventAutoHideAsync();
@@ -17,6 +18,7 @@ export default function RootLayout() {
   return (
     <AppProviders onReady={hideSplash}>
       <ThemeChrome />
+      <WebAppLifecycle />
       <AppShell />
     </AppProviders>
   );

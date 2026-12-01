@@ -3,5 +3,6 @@
   "name": "Counter",
   "slug": "expo-expo",
   "scheme": "expoexpo",
-  "bundleId": "com.example.expoexpo"
+  "bundleId": "com.example.expoexpo",
+  "description": "A tiny, fully offline counter with history — built with Expo, Tauri and WatermelonDB."
 }

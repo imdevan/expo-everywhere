@@ -1,40 +1,57 @@
 import { Row, Text, useTheme } from '@repo/ui';
 import { createContext, type ReactNode, useCallback, useContext, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type ToastKind = 'success' | 'error' | 'info';
-interface Toast {
+
+export interface ToastOptions {
+  /** A button on the toast, e.g. "Reload". Pressing it also dismisses the toast. */
+  action?: { label: string; onPress: () => void };
+  /** Stay until the action is pressed instead of auto-dismissing. */
+  sticky?: boolean;
+}
+
+interface Toast extends ToastOptions {
   id: number;
   kind: ToastKind;
   message: string;
 }
 
-const ToastContext = createContext<((message: string, kind?: ToastKind) => void) | null>(null);
+type ShowToast = (message: string, kind?: ToastKind, options?: ToastOptions) => void;
+
+const ToastContext = createContext<ShowToast | null>(null);
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<Toast | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const nextId = useRef(0);
 
-  const show = useCallback((message: string, kind: ToastKind = 'info') => {
+  const show = useCallback<ShowToast>((message, kind = 'info', options) => {
     clearTimeout(timer.current);
-    setToast({ id: nextId.current++, kind, message });
-    timer.current = setTimeout(() => setToast(null), kind === 'error' ? 5000 : 3000);
+    setToast({ id: nextId.current++, kind, message, ...options });
+    if (!options?.sticky) {
+      timer.current = setTimeout(() => setToast(null), kind === 'error' ? 5000 : 3000);
+    }
+  }, []);
+
+  const dismiss = useCallback(() => {
+    clearTimeout(timer.current);
+    setToast(null);
   }, []);
 
   return (
     <ToastContext.Provider value={show}>
       {children}
       <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
-        {toast ? <ToastView key={toast.id} toast={toast} /> : null}
+        {toast ? <ToastView key={toast.id} toast={toast} onDismiss={dismiss} /> : null}
       </View>
     </ToastContext.Provider>
   );
 }
 
-function ToastView({ toast }: { toast: Toast }) {
+function ToastView({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }) {
   const { colors, radius, spacing } = useTheme();
   const insets = useSafeAreaInsets();
   const dot = { success: colors.success, error: colors.danger, info: colors.focus }[toast.kind];
@@ -61,6 +78,20 @@ function ToastView({ toast }: { toast: Toast }) {
         <Text variant="label" style={styles.message}>
           {toast.message}
         </Text>
+        {toast.action ? (
+          <Pressable
+            accessibilityRole="button"
+            hitSlop={8}
+            onPress={() => {
+              onDismiss();
+              toast.action?.onPress();
+            }}
+          >
+            <Text variant="label" color="accent">
+              {toast.action.label}
+            </Text>
+          </Pressable>
+        ) : null}
       </Row>
     </Animated.View>
   );

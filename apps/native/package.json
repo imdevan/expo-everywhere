@@ -50,6 +50,7 @@
     "dev:android": "expo run:android",
     "dev:web": "expo start --web",
     "export:web": "expo export -p web",
+    "export:pages": "EXPO_PUBLIC_WEB_TARGET=pages expo export -p web --output-dir dist-pages",
     "prebuild": "expo prebuild --clean",
     "lint": "biome lint .",
     "typecheck": "tsc --noEmit",

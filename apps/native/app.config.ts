@@ -15,6 +15,23 @@ const buildNumber = major * 10000 + minor * 100 + patch;
 // Dev builds keep it so the dev client can reach Metro.
 const isProduction = process.env.EAS_BUILD_PROFILE === 'production';
 
+/**
+ * Web exports come in two flavours (see docs/web.md):
+ * - `export:web`   → `dist/`, served from `/` — what Tauri embeds (`frontendDist`).
+ * - `export:pages` → `dist-pages/`, served from `WEB_BASE_URL` (e.g. `/expo-expo`)
+ *   on GitHub Pages. Only this one sets `EXPO_PUBLIC_WEB_TARGET=pages`, so a stray
+ *   `WEB_BASE_URL` in your shell can never leak a base path into the desktop build.
+ */
+const isPagesBuild = process.env.EXPO_PUBLIC_WEB_TARGET === 'pages';
+const webBaseUrl = isPagesBuild ? normalizeBaseUrl(process.env.WEB_BASE_URL) : undefined;
+
+/** `/expo-expo/` → `/expo-expo`; `''` or `/` → undefined (site root). */
+function normalizeBaseUrl(value: string | undefined): string | undefined {
+  const trimmed = value?.trim().replace(/\/+$/, '');
+  if (!trimmed) return undefined;
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: app.name,
@@ -43,7 +60,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     blockedPermissions: isProduction ? ['android.permission.INTERNET'] : [],
   },
   web: {
-    // SPA output so the Tauri desktop app can load a single index.html.
+    // SPA output: Tauri loads a single index.html, and GitHub Pages serves it
+    // for every route via the 404.html fallback (see apps/web).
     output: 'single',
     favicon: './assets/images/favicon.png',
     bundler: 'metro',
@@ -71,6 +89,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ['./plugins/withWatermelonDB', { android: { jsi: true } }],
   ],
   experiments: {
+    ...(webBaseUrl ? { baseUrl: webBaseUrl } : {}),
     typedRoutes: true,
     reactCompiler: true,
   },

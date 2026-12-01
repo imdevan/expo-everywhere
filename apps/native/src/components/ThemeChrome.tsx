@@ -17,6 +17,11 @@ export function ThemeChrome() {
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       document.documentElement.style.colorScheme = scheme;
       document.body.style.backgroundColor = colors.background;
+      // Browser/PWA title bar: follow the in-app theme, not just the OS one
+      // (the Pages build ships light + dark `theme-color` tags; see apps/web).
+      for (const tag of document.querySelectorAll('meta[name="theme-color"]')) {
+        tag.setAttribute('content', colors.background);
+      }
     }
 
     if (isTauri()) {
