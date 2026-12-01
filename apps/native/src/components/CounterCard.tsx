@@ -33,7 +33,7 @@ export function CounterCard({ value, onIncrement, onDecrement }: CounterCardProp
         >
           <Animated.View
             key={value}
-            entering={(direction === 'up' ? FadeInUp : FadeInDown).duration(160).springify()}
+            entering={(direction === 'up' ? FadeInDown : FadeInUp).duration(160).springify()}
           >
             <Text
               variant="display"
