@@ -6,7 +6,7 @@ import { getOrCreateDefaultCounter } from './repository';
 import { Columns, SCHEMA_VERSION, schema, type TableName, Tables } from './schema';
 import { getThemePreference, setThemePreference } from './settings';
 
-export const EXPORT_APP_ID = 'expo-expo-template';
+export const EXPORT_APP_ID = 'expo-everywhere-template';
 
 /* -------------------------------------------------------------------------- */
 /*                                   Format                                   */

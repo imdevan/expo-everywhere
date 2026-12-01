@@ -13,17 +13,17 @@ Expo exports a single-page app (`web.output: "single"`). Tauri serves `index.htm
 
 ## Storage
 
-WatermelonDB uses the LokiJS adapter with incremental IndexedDB persistence in the webview. Data lives in the webview's profile directory, keyed by the bundle identifier (`com.example.expoexpo` by default):
+WatermelonDB uses the LokiJS adapter with incremental IndexedDB persistence in the webview. Data lives in the webview's profile directory, keyed by the bundle identifier (`com.example.expoeverywhere` by default):
 
 | OS | Location |
 | --- | --- |
-| macOS | `~/Library/WebKit/com.example.expoexpo/WebsiteData/IndexedDB/` |
-| Windows | `%LOCALAPPDATA%\com.example.expoexpo\EBWebView\Default\IndexedDB\` |
-| Linux | `~/.local/share/com.example.expoexpo/` (WebKitGTK `indexeddb/` folder) |
+| macOS | `~/Library/WebKit/com.example.expoeverywhere/WebsiteData/IndexedDB/` |
+| Windows | `%LOCALAPPDATA%\com.example.expoeverywhere\EBWebView\Default\IndexedDB\` |
+| Linux | `~/.local/share/com.example.expoeverywhere/` (WebKitGTK `indexeddb/` folder) |
 
 Changing the identifier (`bun run rename`) starts with an empty database. Export a backup first.
 
-Inside that profile the IndexedDB database is named `<slug>-db` (`expo-expo-db`), set in `apps/native/src/db/database.ts`. It used to be `app`; data saved under the old name isn't migrated, so export and re-import it if you need it.
+Inside that profile the IndexedDB database is named `<slug>-db` (`expo-everywhere-db`), set in `apps/native/src/db/database.ts`. It used to be `app`; data saved under the old name isn't migrated, so export and re-import it if you need it.
 
 The theme preference is stored in the same database (WatermelonDB `localStorage`), so there is one place to back up or clear.
 

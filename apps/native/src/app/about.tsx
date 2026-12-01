@@ -7,7 +7,7 @@ import { Image, Platform, StyleSheet } from 'react-native';
 import { type AppInfo, getAppInfo } from '@/lib/app-info';
 import { platformKind } from '@/lib/platform';
 
-const SOURCE_URL = 'https://github.com/your-org/expo-expo';
+const SOURCE_URL = 'https://github.com/your-org/expo-everywhere';
 
 const stack = [
   { name: 'Expo', role: 'Native runtime & tooling', url: 'https://expo.dev' },

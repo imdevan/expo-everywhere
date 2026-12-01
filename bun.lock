@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "expo-expo",
+      "name": "expo-everywhere",
       "devDependencies": {
         "@biomejs/biome": "2.6.9",
         "@repo/lint-config": "workspace:*",

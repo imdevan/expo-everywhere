@@ -18,14 +18,14 @@ const isProduction = process.env.EAS_BUILD_PROFILE === 'production';
 /**
  * Web exports come in two flavours (see docs/web.md):
  * - `export:web`   → `dist/`, served from `/` — what Tauri embeds (`frontendDist`).
- * - `export:pages` → `dist-pages/`, served from `WEB_BASE_URL` (e.g. `/expo-expo`)
+ * - `export:pages` → `dist-pages/`, served from `WEB_BASE_URL` (e.g. `/expo-everywhere`)
  *   on GitHub Pages. Only this one sets `EXPO_PUBLIC_WEB_TARGET=pages`, so a stray
  *   `WEB_BASE_URL` in your shell can never leak a base path into the desktop build.
  */
 const isPagesBuild = process.env.EXPO_PUBLIC_WEB_TARGET === 'pages';
 const webBaseUrl = isPagesBuild ? normalizeBaseUrl(process.env.WEB_BASE_URL) : undefined;
 
-/** `/expo-expo/` → `/expo-expo`; `''` or `/` → undefined (site root). */
+/** `/expo-everywhere/` → `/expo-everywhere`; `''` or `/` → undefined (site root). */
 function normalizeBaseUrl(value: string | undefined): string | undefined {
   const trimmed = value?.trim().replace(/\/+$/, '');
   if (!trimmed) return undefined;

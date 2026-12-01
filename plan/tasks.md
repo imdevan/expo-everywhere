@@ -184,10 +184,10 @@ Breakdown of `plan/simple.md`. Open questions and design discussion live in `pla
 - [ ] 12.3.2 Confirm the app works fully offline: airplane mode and no network permissions on desktop — enforced by config (no INTERNET perm in prod Android, CSP + no network plugins on desktop); device check pending
 
 ## Feature 13: Web app (GitHub Pages)
-Pass the deploy settings as env vars (e.g. `WEB_BASE_URL=/expo-expo`, `WEB_SITE_URL=https://<user>.github.io`) and don't hardcode them, so forks and custom domains work.
+Pass the deploy settings as env vars (e.g. `WEB_BASE_URL=/expo-everywhere`, `WEB_SITE_URL=https://<user>.github.io`) and don't hardcode them, so forks and custom domains work.
 - [x] 13.1 Unique DB name
 - [x] 13.1.1 Give the web IndexedDB a unique name instead of `'app'`
-- [x] 13.1.1.1 Web/Tauri database is named `<slug>-db` (`expo-expo-db`) from `app.identity.json`; native SQLite keeps `app`
+- [x] 13.1.1.1 Web/Tauri database is named `<slug>-db` (`expo-everywhere-db`) from `app.identity.json`; native SQLite keeps `app`
 - [x] 13.1.1.2 `createAdapter(dbName)` / `createDatabase(adapter)` in `@repo/db` no longer default to `'app'`
 - [x] 13.1.1.3 Note the rename in docs/desktop.md (old `app` data isn't migrated)
 - [x] 13.2 Scaffold `apps/web`

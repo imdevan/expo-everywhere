@@ -3,12 +3,12 @@
  *
  * Deploy-specific values come from env vars so forks and custom domains work
  * without code changes (see docs/web.md):
- *   WEB_BASE_URL  path the app is served under, e.g. `/expo-expo` (empty for a root/custom domain)
+ *   WEB_BASE_URL  path the app is served under, e.g. `/expo-everywhere` (empty for a root/custom domain)
  *   WEB_SITE_URL  origin, e.g. `https://<user>.github.io` (enables canonical/OG URLs + sitemap)
  */
 import app from '../native/app.identity.json';
 
-/** `/expo-expo/` → `/expo-expo`, `/` or empty → `''`. Mirrors `apps/native/app.config.ts`. */
+/** `/expo-everywhere/` → `/expo-everywhere`, `/` or empty → `''`. Mirrors `apps/native/app.config.ts`. */
 export function normalizeBaseUrl(value: string | undefined): string {
   const trimmed = value?.trim().replace(/\/+$/, '') ?? '';
   if (!trimmed) return '';

@@ -1,4 +1,4 @@
-# Expo Expo
+# Expo Everywhere
 
 A fully offline app template for **iOS, Android, desktop and web** from one codebase.
 

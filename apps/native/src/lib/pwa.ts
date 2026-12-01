@@ -7,7 +7,7 @@ import { isTauri } from './platform';
  * See apps/web for the service worker and manifest, and docs/web.md.
  */
 
-/** Inlined at build time: `/expo-expo` for the Pages export, `''` otherwise. */
+/** Inlined at build time: `/expo-everywhere` for the Pages export, `''` otherwise. */
 const baseUrl = process.env.EXPO_BASE_URL ?? '';
 
 /** True in a regular browser tab or installed PWA; false on native and in Tauri. */

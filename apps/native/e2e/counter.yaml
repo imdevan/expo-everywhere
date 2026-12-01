@@ -1,6 +1,6 @@
 # Maestro smoke test (optional): https://maestro.mobile.dev
 # Run against a dev or preview build:  maestro test apps/native/e2e
-appId: com.example.expoexpo
+appId: com.example.expoeverywhere
 ---
 - launchApp:
     clearState: true

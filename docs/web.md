@@ -19,11 +19,11 @@ All three read the same env vars:
 
 | Variable | Example | Used for |
 | --- | --- | --- |
-| `WEB_BASE_URL` | `/expo-expo` | Path the app is served under. Empty or `/` for a root or custom domain. |
+| `WEB_BASE_URL` | `/expo-everywhere` | Path the app is served under. Empty or `/` for a root or custom domain. |
 | `WEB_SITE_URL` | `https://<user>.github.io` | Origin for the canonical URL, Open Graph tags, `sitemap.xml` and the `robots.txt` sitemap line. Optional; those are left out without it. |
 
 ```sh
-WEB_BASE_URL=/expo-expo WEB_SITE_URL=https://me.github.io bun run preview:web
+WEB_BASE_URL=/expo-everywhere WEB_SITE_URL=https://me.github.io bun run preview:web
 ```
 
 Nothing deploy-specific is hard-coded, so forks and custom domains work as-is.
@@ -77,7 +77,7 @@ Pages can't set response headers, so the CSP is a `<meta>` tag defined in `apps/
 
 ## Where data lives
 
-Everything is in **this browser's IndexedDB** for the site's origin. The database is named `<slug>-db` (`expo-expo-db`). All of a user's Pages sites share `<user>.github.io`, so a generic name like `app` could collide with another project.
+Everything is in **this browser's IndexedDB** for the site's origin. The database is named `<slug>-db` (`expo-everywhere-db`). All of a user's Pages sites share `<user>.github.io`, so a generic name like `app` could collide with another project.
 
 - The app calls `navigator.storage.persist()` on the first tap or click. Chrome decides silently; Firefox asks. This keeps the browser from evicting the data when the device is low on storage.
 - Clearing site data, using a private window, or switching browsers or devices means starting empty. Settings → Data says so and points to **Export data**.
@@ -86,10 +86,10 @@ Everything is in **this browser's IndexedDB** for the site's origin. The databas
 ## Checks
 
 ```sh
-WEB_BASE_URL=/expo-expo bun run preview:web
+WEB_BASE_URL=/expo-everywhere bun run preview:web
 ```
 
-- Open `/expo-expo/settings` directly. It should render Settings.
+- Open `/expo-everywhere/settings` directly. It should render Settings.
 - DevTools → Application: the manifest has no errors and the service worker is active.
 - Go offline (or stop the server) and reload. The app and its data should still be there.
 - Lighthouse → PWA / Performance.

@@ -1,8 +1,8 @@
 {
   "$comment": "App identity in one place. `bun run rename` rewrites this file and the Tauri config.",
   "name": "Counter",
-  "slug": "expo-expo",
-  "scheme": "expoexpo",
-  "bundleId": "com.example.expoexpo",
+  "slug": "expo-everywhere",
+  "scheme": "expoeverywhere",
+  "bundleId": "com.example.expoeverywhere",
   "description": "A tiny, fully offline counter with history — built with Expo, Tauri and WatermelonDB."
 }
