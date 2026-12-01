@@ -19,6 +19,8 @@
     "build": "turbo run build",
     "build:desktop": "turbo run build --filter=desktop",
     "export:web": "turbo run export:web --filter=native",
+    "build:web": "turbo run build --filter=web",
+    "preview:web": "turbo run preview --filter=web",
     "lint": "turbo run lint",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
