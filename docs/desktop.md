@@ -23,6 +23,8 @@ WatermelonDB uses the LokiJS adapter with incremental IndexedDB persistence in t
 
 Changing the identifier (`bun run rename`) starts with an empty database. Export a backup first.
 
+Inside that profile the IndexedDB database is named `<slug>-db` (`expo-expo-db`), set in `apps/native/src/db/database.ts`. It used to be `app`; data saved under the old name isn't migrated, so export and re-import it if you need it.
+
 The theme preference is stored in the same database (WatermelonDB `localStorage`), so there is one place to back up or clear.
 
 ## Permissions and offline
