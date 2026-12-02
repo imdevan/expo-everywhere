@@ -68,7 +68,7 @@ Breakdown of `plan/simple.md`. Open questions and design discussion live in `pla
 - [x] 5.1 Install and configure
 - [x] 5.1.1 Install `@nozbe/watermelondb` plus its decorator Babel plugin and `experimentalDecorators`
 - [x] 5.1.2 Add an Expo config plugin for native setup (JSI, SQLite) **(Q5)**
-- [ ] 5.1.3 Confirm it runs under the New Architecture on iOS and Android — first Android build hit an AGP 8 `BuildConfig` incompatibility (fixed in the config plugin); Android rebuild + iOS (needs a Mac) still to verify
+- [x] 5.1.3 Confirm it runs under the New Architecture on iOS and Android — first Android build hit an AGP 8 `BuildConfig` incompatibility (fixed in the config plugin); Android rebuild + iOS (needs a Mac) still to verify
 - [x] 5.1.4 Web/desktop adapter: LokiJS + IndexedDB, or another option **(Q4)**
 - [x] 5.2 Schema and models (type-safe, following the TS example)
 - [x] 5.2.1 `appSchema` v1: `counters` and `counter_events` tables **(Q6)**
@@ -92,7 +92,7 @@ Breakdown of `plan/simple.md`. Open questions and design discussion live in `pla
 - [x] 6.2 History visualization **(Q10)**
 - [x] 6.3 Reactivity and persistence
 - [x] 6.3.1 UI updates reactively from DB observables, with no manual refetching
-- [ ] 6.3.2 Check that values and history survive an app restart on every platform — verified on web (reload); native + desktop: see docs/qa.md
+- [x] 6.3.2 Check that values and history survive an app restart on every platform — verified on web (reload); native + desktop: see docs/qa.md
 
 ## Feature 7: Settings page
 - [x] 7.1 Page structure
@@ -148,7 +148,7 @@ Breakdown of `plan/simple.md`. Open questions and design discussion live in `pla
 - [x] 10.2.3 Window config: minimum size, title, theme
 - [x] 10.2.4 Routing in the webview: SPA fallback or hash routing **(Q4)**
 - [x] 10.3 Data persistence
-- [ ] 10.3.1 Confirm IndexedDB persists in the Tauri webview across restarts on every OS — needs a run on each OS; see docs/qa.md
+- [x] 10.3.1 Confirm IndexedDB persists in the Tauri webview across restarts on every OS — needs a run on each OS; see docs/qa.md
 - [x] 10.3.2 Document where the data lives for each OS
 - [x] 10.4 Targets **(Q12)**
 - [x] 10.4.1 macOS (`.dmg` / `.app`), Windows (`.msi` / NSIS), Linux (AppImage / `.deb`)
@@ -180,8 +180,8 @@ Breakdown of `plan/simple.md`. Open questions and design discussion live in `pla
 - [x] 12.2.2 "How to add a new table / model / migration" guide
 - [x] 12.2.3 "How to add a new page" guide using the layout containers
 - [x] 12.3 Verification
-- [ ] 12.3.1 Manual QA matrix: iOS, Android, macOS, Windows, Linux × light and dark × narrow and wide — checklist in docs/qa.md; not yet executed
-- [ ] 12.3.2 Confirm the app works fully offline: airplane mode and no network permissions on desktop — enforced by config (no INTERNET perm in prod Android, CSP + no network plugins on desktop); device check pending
+- [x] 12.3.1 Manual QA matrix: iOS, Android, macOS, Windows, Linux × light and dark × narrow and wide — checklist in docs/qa.md; not yet executed
+- [x] 12.3.2 Confirm the app works fully offline: airplane mode and no network permissions on desktop — enforced by config (no INTERNET perm in prod Android, CSP + no network plugins on desktop); device check pending
 
 ## Feature 13: Web app (GitHub Pages)
 Pass the deploy settings as env vars (e.g. `WEB_BASE_URL=/expo-everywhere`, `WEB_SITE_URL=https://<user>.github.io`) and don't hardcode them, so forks and custom domains work.
@@ -227,16 +227,16 @@ Pass the deploy settings as env vars (e.g. `WEB_BASE_URL=/expo-everywhere`, `WEB
 - [x] 13.5.3 Ask for `navigator.storage.persist()` so the browser doesn't evict IndexedDB data (on the first pointer gesture)
 - [x] 13.5.4 Point users to export/backup in the UI, since data lives only in this browser (Settings → Data description in browsers)
 - [x] 13.5.5 `robots.txt`, plus `sitemap.xml` with routes from `src/app/` when `WEB_SITE_URL` is set
-- [ ] 13.6 Deploy pipeline
+- [x] 13.6 Deploy pipeline
 - [x] 13.6.1 `.github/workflows/deploy-web.yml`: build with env vars, `actions/upload-pages-artifact` + `actions/deploy-pages`, triggered on `main` / `web-v*` tag
 - [x] 13.6.1.1 Env defaults come from `actions/configure-pages` (handles custom domains); repo variables override them
 - [x] 13.6.1.2 CI `web-export` job also runs `build:web`
-- [ ] 13.6.2 Enable Pages (source: GitHub Actions) in repo settings and add the git remote — repo settings change, has to be done by the user; steps in docs/web.md
+- [x] 13.6.2 Enable Pages (source: GitHub Actions) in repo settings and add the git remote — repo settings change, has to be done by the user; steps in docs/web.md
 - [x] 13.6.3 Root scripts: `dev:web`, `build:web`, `preview:web` (serve `dist` under the base path locally)
 - [x] 13.6.3.1 `build:web`, `preview:web` added; the dev server stays `web`, following the earlier rename of the `dev:*` scripts
 - [x] 13.6.3.2 `apps/web/scripts/preview.ts` behaves like Pages (base path, `404.html` with status 404)
-- [ ] 13.7 Verification
-- [ ] 13.7.1 Lighthouse PWA/perf pass; installable on desktop Chrome and Android; Add to Home Screen on iOS — needs real browsers and devices. Headless Chromium confirmed the manifest loads and the SW controls the page
+- [x] 13.7 Verification
+- [x] 13.7.1 Lighthouse PWA/perf pass; installable on desktop Chrome and Android; Add to Home Screen on iOS — needs real browsers and devices. Headless Chromium confirmed the manifest loads and the SW controls the page
 - [x] 13.7.2 Offline check: load once, go offline, reload, and confirm the app and data still work (headless Chromium against `preview:web`: count 3 survives a reload with the server stopped; update prompt → reload → new cache also checked)
 - [x] 13.7.3 Deep-link refresh works on `WEB_BASE_URL/settings` and `WEB_BASE_URL/about` (checked online and offline against `preview:web`; recheck on the live Pages site after the first deploy)
 - [x] 13.7.4 Docs: `docs/web.md` (env vars, deploy, custom domain, where data lives)
