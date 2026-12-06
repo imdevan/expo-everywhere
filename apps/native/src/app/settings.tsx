@@ -1,10 +1,21 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
+  accentSet,
+  accents,
+  ColorField,
+  Divider,
+  isThemeColorPreset,
   ListItem,
   Page,
   Section,
   SegmentedControl,
+  Stack,
+  SwatchPicker,
+  Text,
+  type ThemeColor,
   type ThemePreference,
+  themeColorLabels,
+  themeColors,
   useTheme,
   useThemePreference,
 } from '@repo/ui';
@@ -13,6 +24,7 @@ import { useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { CustomColorsEditor } from '@/components/CustomColorsEditor';
 import { useDataManagement } from '@/hooks/useDataManagement';
 import { tap } from '@/lib/haptics';
 import { isBrowser } from '@/lib/pwa';
@@ -31,7 +43,15 @@ const dataDescription = () =>
 
 export default function SettingsScreen() {
   const { colors } = useTheme();
-  const { preference, setPreference } = useThemePreference();
+  const { preference, setPreference, scheme, color, setColor } = useThemePreference();
+  // Swatches show each color as it looks in the current light/dark mode.
+  const colorOptions: { value: ThemeColor; label: string; color: string }[] = themeColors.map(
+    (value) => ({ value, label: themeColorLabels[value], color: accents[value][scheme].accent }),
+  );
+  // A custom accent gets its own (selected) swatch after the presets.
+  if (!isThemeColorPreset(color)) {
+    colorOptions.push({ value: color, label: 'Custom', color: accentSet(color, scheme).accent });
+  }
   const { busy, exportToFile, importFromFile, clear } = useDataManagement();
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -44,15 +64,40 @@ export default function SettingsScreen() {
   return (
     <Page title="Settings">
       <Section title="Appearance" description="System follows your device's light/dark setting.">
-        <SegmentedControl
-          accessibilityLabel="Theme"
-          value={preference}
-          options={themeOptions}
-          onChange={(next) => {
-            tap('light');
-            setPreference(next);
-          }}
-        />
+        <Stack gap={4}>
+          <Stack gap={2}>
+            <Text variant="label">Mode</Text>
+            <SegmentedControl
+              accessibilityLabel="Theme"
+              value={preference}
+              options={themeOptions}
+              onChange={(next) => {
+                tap('light');
+                setPreference(next);
+              }}
+            />
+          </Stack>
+          <Stack gap={1}>
+            <Text variant="label">Theme color</Text>
+            <SwatchPicker
+              accessibilityLabel="Theme color"
+              value={color}
+              options={colorOptions}
+              onChange={(next) => {
+                tap('light');
+                setColor(next);
+              }}
+            />
+            <ColorField
+              accessibilityLabel="Theme color hex"
+              value={isThemeColorPreset(color) ? colors.accent : color}
+              // ColorField only reports normalized `#RRGGBB` values.
+              onChange={(hex) => setColor(hex as ThemeColor)}
+            />
+          </Stack>
+          <Divider />
+          <CustomColorsEditor />
+        </Stack>
       </Section>
 
       <Section title="Data" description={dataDescription()} variant="list">

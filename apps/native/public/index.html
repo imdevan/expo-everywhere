@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>%WEB_TITLE%</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <!--
+      First paint in the app's colors, before any JS loads. Defaults match
+      `background` in packages/ui/src/theme/tokens.ts; the script below swaps in
+      the saved theme (written by apps/native/src/lib/theme-boot.ts).
+    -->
+    <style id="theme-boot">
+      html { background-color: #F7F7F5; color-scheme: light; }
+      @media (prefers-color-scheme: dark) {
+        html { background-color: #0C0D0F; color-scheme: dark; }
+      }
+    </style>
+    <!-- Its CSP hash is added by apps/web (Pages) and by Tauri (desktop) at build time. -->
+    <script>(function(){try{var s=JSON.parse(localStorage.getItem('app:theme')||'null');if(!s)return;var p=s.preference,d=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches),bg=d?s.dark:s.light,r=document.documentElement;r.style.colorScheme=d?'dark':'light';if(bg){r.style.backgroundColor=bg;var t=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<t.length;i++)t[i].setAttribute('content',bg);}}catch(e){}})();</script>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  </body>
+</html>

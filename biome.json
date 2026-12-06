@@ -17,7 +17,8 @@
       "!**/expo-env.d.ts",
       "!**/*.lock",
       "!**/*.md",
-      "!**/assets"
+      "!**/assets",
+      "!apps/native/public/index.html"
     ]
   },
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true }

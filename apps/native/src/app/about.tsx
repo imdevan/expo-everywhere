@@ -44,7 +44,7 @@ export default function AboutScreen() {
           <Stack gap={1} flex={1}>
             <Text variant="heading">{info?.name ?? 'Counter'}</Text>
             <Text color="textMuted">
-              A fully offline Expo template for iOS, Android and desktop. The counter demonstrates
+              A fully offline Expo template for iOS, Android, Desktop, and Web. The counter demonstrates
               reactive, persistent storage with WatermelonDB.
             </Text>
           </Stack>

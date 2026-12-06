@@ -1,5 +1,5 @@
-import { getThemePreference } from '@repo/db';
-import { useTheme } from '@repo/ui';
+import { getThemeColor, getThemeCustomColors, getThemePreference } from '@repo/db';
+import { accents, palettes, useTheme } from '@repo/ui';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
@@ -8,8 +8,16 @@ import { database } from '@/db/database';
 import { renderWithProviders } from '@/test/render';
 
 function SchemeProbe() {
-  const { scheme } = useTheme();
-  return <Text testID="scheme">{scheme}</Text>;
+  const { scheme, color, colors } = useTheme();
+  return (
+    <>
+      <Text testID="scheme">{scheme}</Text>
+      <Text testID="color">{color}</Text>
+      <Text testID="accent">{colors.accent}</Text>
+      <Text testID="background">{colors.background}</Text>
+      <Text testID="text">{colors.text}</Text>
+    </>
+  );
 }
 
 describe('Settings screen', () => {
@@ -28,6 +36,75 @@ describe('Settings screen', () => {
     await fireEvent.press(screen.getByRole('radio', { name: 'Light' }));
     expect(screen.getByTestId('scheme')).toHaveTextContent('light');
     await waitFor(async () => expect(await getThemePreference(database)).toBe('light'));
+  });
+
+  it('switches theme color for both light and dark, and persists it', async () => {
+    await renderWithProviders(
+      <>
+        <SettingsScreen />
+        <SchemeProbe />
+      </>,
+    );
+
+    await fireEvent.press(await screen.findByRole('radio', { name: 'Light' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Blue' }));
+    expect(screen.getByTestId('color')).toHaveTextContent('blue');
+    expect(screen.getByTestId('accent')).toHaveTextContent(accents.blue.light.accent);
+    await waitFor(async () => expect(await getThemeColor(database)).toBe('blue'));
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Dark' }));
+    expect(screen.getByTestId('accent')).toHaveTextContent(accents.blue.dark.accent);
+  });
+
+  it('accepts a custom hex theme color with light and dark variants', async () => {
+    await renderWithProviders(
+      <>
+        <SettingsScreen />
+        <SchemeProbe />
+      </>,
+    );
+
+    await fireEvent.press(await screen.findByRole('radio', { name: 'Light' }));
+    await fireEvent.changeText(screen.getByLabelText('Theme color hex'), '#0a84ff');
+    expect(screen.getByTestId('color')).toHaveTextContent('#0A84FF');
+    expect(screen.getByTestId('accent')).toHaveTextContent('#0A84FF');
+    expect(screen.getByRole('radio', { name: 'Custom' })).toBeTruthy();
+    await waitFor(async () => expect(await getThemeColor(database)).toBe('#0A84FF'));
+
+    // A very dark pick is lifted in dark mode so it stays visible.
+    await fireEvent.changeText(screen.getByLabelText('Theme color hex'), '#101010');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Dark' }));
+    expect(screen.getByTestId('accent')).not.toHaveTextContent('#101010');
+  });
+
+  it('edits background and text per mode, and resets them', async () => {
+    await renderWithProviders(
+      <>
+        <SettingsScreen />
+        <SchemeProbe />
+      </>,
+    );
+
+    await fireEvent.press(await screen.findByRole('radio', { name: 'Dark' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Navy' }));
+    expect(screen.getByTestId('background')).toHaveTextContent('#0F172A');
+
+    await fireEvent.changeText(screen.getByLabelText('Text hex color'), '#ffeedd');
+    expect(screen.getByTestId('text')).toHaveTextContent('#FFEEDD');
+    await waitFor(async () =>
+      expect(await getThemeCustomColors(database)).toEqual({
+        dark: { background: '#0F172A', foreground: '#FFEEDD' },
+      }),
+    );
+
+    // Light mode keeps its own (default) colors.
+    await fireEvent.press(screen.getByRole('radio', { name: 'Light' }));
+    expect(screen.getByTestId('background')).toHaveTextContent(palettes.light.background);
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Dark' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByTestId('background')).toHaveTextContent(palettes.dark.background);
+    await waitFor(async () => expect(await getThemeCustomColors(database)).toEqual({}));
   });
 
   it('asks for confirmation before clearing data', async () => {

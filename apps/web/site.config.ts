@@ -32,7 +32,8 @@ export const site = {
   appUrl: siteUrl ? `${siteUrl}${baseUrl}/` : undefined,
   /**
    * Browser chrome colors. Keep in sync with `background` in
-   * packages/ui/src/theme/tokens.ts (and the splash colors in app.config.ts).
+   * packages/ui/src/theme/tokens.ts (and the splash colors in app.config.ts,
+   * and the boot styles in apps/native/public/index.html).
    */
   colors: {
     light: '#F7F7F5',

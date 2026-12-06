@@ -240,3 +240,7 @@ Pass the deploy settings as env vars (e.g. `WEB_BASE_URL=/expo-everywhere`, `WEB
 - [x] 13.7.2 Offline check: load once, go offline, reload, and confirm the app and data still work (headless Chromium against `preview:web`: count 3 survives a reload with the server stopped; update prompt → reload → new cache also checked)
 - [x] 13.7.3 Deep-link refresh works on `WEB_BASE_URL/settings` and `WEB_BASE_URL/about` (checked online and offline against `preview:web`; recheck on the live Pages site after the first deploy)
 - [x] 13.7.4 Docs: `docs/web.md` (env vars, deploy, custom domain, where data lives)
+
+
+## Feature 14: widgets
+

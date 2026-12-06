@@ -85,8 +85,23 @@ const meta = (attr: 'name' | 'property', key: string, content: string) =>
 
 const { appUrl } = site;
 const ogImage = appUrl ? `${appUrl}icons/icon-512.png` : undefined;
+// Inline scripts (the theme boot script in apps/native/public/index.html) are
+// allowed by hash, so `script-src` can stay `'self'` otherwise.
+const inlineScriptHashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+  (m) =>
+    `'sha256-${createHash('sha256')
+      .update(m[1] ?? '')
+      .digest('base64')}'`,
+);
+const csp = inlineScriptHashes.length
+  ? site.csp.replace("script-src 'self'", `script-src 'self' ${inlineScriptHashes.join(' ')}`)
+  : site.csp;
+if (inlineScriptHashes.length && csp === site.csp) {
+  fail('site.csp needs a "script-src \'self\'" directive to allow the inline scripts');
+}
+
 const head = [
-  `<meta http-equiv="Content-Security-Policy" content="${esc(site.csp)}" />`,
+  `<meta http-equiv="Content-Security-Policy" content="${esc(csp)}" />`,
   meta('name', 'description', site.description),
   meta('name', 'color-scheme', 'light dark'),
   `<meta name="theme-color" content="${site.colors.light}" media="(prefers-color-scheme: light)" />`,

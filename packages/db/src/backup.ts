@@ -4,7 +4,14 @@ import { z } from 'zod';
 
 import { getOrCreateDefaultCounter } from './repository';
 import { Columns, SCHEMA_VERSION, schema, type TableName, Tables } from './schema';
-import { getThemePreference, setThemePreference } from './settings';
+import {
+  getThemeColor,
+  getThemeCustomColors,
+  getThemePreference,
+  setThemeColor,
+  setThemeCustomColors,
+  setThemePreference,
+} from './settings';
 
 export const EXPORT_APP_ID = 'expo-everywhere-template';
 
@@ -192,14 +199,18 @@ export async function importData(db: Database, envelope: ExportEnvelope): Promis
 
 /**
  * Destroys every record and re-seeds the default counter. The theme
- * preference is a device setting, not user data, so it survives.
+ * preference, color and custom colors are device settings, not user data, so they survive.
  *
  * Callers must unmount anything that observes the database first —
  * WatermelonDB requires no live subscriptions during a reset.
  */
 export async function clearAllData(db: Database): Promise<void> {
   const theme = await getThemePreference(db);
+  const color = await getThemeColor(db);
+  const customColors = await getThemeCustomColors(db);
   await db.write(() => db.unsafeResetDatabase(), 'clearAllData');
   await setThemePreference(db, theme);
+  if (color) await setThemeColor(db, color);
+  if (customColors) await setThemeCustomColors(db, customColors);
   await getOrCreateDefaultCounter(db);
 }

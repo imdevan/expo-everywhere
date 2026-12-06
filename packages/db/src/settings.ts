@@ -4,6 +4,7 @@ import { localStorageKey } from '@nozbe/watermelondb/Database/LocalStorage';
 export type ThemePreference = 'system' | 'light' | 'dark';
 
 const THEME_KEY = localStorageKey<ThemePreference>('theme_preference');
+const THEME_COLOR_KEY = localStorageKey<string>('theme_color');
 
 const isThemePreference = (v: unknown): v is ThemePreference =>
   v === 'system' || v === 'light' || v === 'dark';
@@ -19,4 +20,31 @@ export async function getThemePreference(db: Database): Promise<ThemePreference>
 
 export async function setThemePreference(db: Database, value: ThemePreference): Promise<void> {
   await db.localStorage.set(THEME_KEY, value);
+}
+
+/**
+ * The theme color's name (e.g. `green`), or `null` if none was picked yet.
+ * The UI package owns the list of valid names, so callers validate it.
+ */
+export async function getThemeColor(db: Database): Promise<string | null> {
+  const value = await db.localStorage.get(THEME_COLOR_KEY);
+  return typeof value === 'string' && value ? value : null;
+}
+
+export async function setThemeColor(db: Database, value: string): Promise<void> {
+  await db.localStorage.set(THEME_COLOR_KEY, value);
+}
+
+const CUSTOM_COLORS_KEY = localStorageKey<unknown>('theme_custom_colors');
+
+/**
+ * User-picked background/text colors, as stored (or `null`). The UI package
+ * owns their shape, so callers validate it (`parseCustomColors`).
+ */
+export async function getThemeCustomColors(db: Database): Promise<unknown> {
+  return (await db.localStorage.get(CUSTOM_COLORS_KEY)) ?? null;
+}
+
+export async function setThemeCustomColors(db: Database, value: unknown): Promise<void> {
+  await db.localStorage.set(CUSTOM_COLORS_KEY, value);
 }
