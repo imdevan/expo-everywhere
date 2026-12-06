@@ -313,9 +313,8 @@ export const colorPresets: Record<
     background: [
       { label: 'Default background', color: palettes.light.background },
       { label: 'White', color: '#FFFFFF' },
-      { label: 'Paper', color: '#F6F1E7' },
-      { label: 'Cool gray', color: '#EEF2F7' },
       { label: 'Lilac', color: '#F4EFFA' },
+      { label: 'Cool gray', color: '#EEF2F7' },
       { label: 'Sage', color: '#EBF2EC' },
     ],
     foreground: [
@@ -333,7 +332,6 @@ export const colorPresets: Record<
       { label: 'Graphite', color: '#1A1C21' },
       { label: 'Navy', color: '#0F172A' },
       { label: 'Espresso', color: '#1A1512' },
-      { label: 'Forest', color: '#0E1712' },
     ],
     foreground: [
       { label: 'Default text', color: palettes.dark.text },

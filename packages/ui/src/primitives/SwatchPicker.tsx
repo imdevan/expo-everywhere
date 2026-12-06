@@ -9,9 +9,11 @@ export interface SwatchPickerProps<T extends string> {
   accessibilityLabel?: string;
   /** Color of the selected ring. Defaults to the swatch's own color. */
   ringColor?: string;
+  /** Total slots in the row; unused ones stay empty (e.g. room for a custom color). */
+  slots?: number;
 }
 
-const SWATCH = 30;
+const SWATCH = 28;
 const RING = 3;
 
 /** A row of color swatches that behaves like a radio group. */
@@ -21,13 +23,14 @@ export function SwatchPicker<T extends string>({
   onChange,
   accessibilityLabel,
   ringColor,
+  slots,
 }: SwatchPickerProps<T>) {
-  const { colors, spacing, layout } = useTheme();
+  const { colors, layout } = useTheme();
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={accessibilityLabel}
-      style={[styles.row, { gap: spacing[2] }]}
+      style={styles.row}
     >
       {options.map((opt) => {
         const selected = opt.value === value;
@@ -41,7 +44,6 @@ export function SwatchPicker<T extends string>({
             style={({ pressed }) => [
               styles.hit,
               {
-                minWidth: layout.minHitSize,
                 minHeight: layout.minHitSize,
                 opacity: pressed ? 0.7 : 1,
               },
@@ -71,13 +73,17 @@ export function SwatchPicker<T extends string>({
           </Pressable>
         );
       })}
+      {Array.from({ length: Math.max(0, (slots ?? 0) - options.length) }, (_, i) => (
+        <View key={`empty-${i}`} style={styles.hit} />
+      ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-  hit: { alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  // Hit areas share the row evenly, so six swatches always fit on one line.
+  hit: { flex: 1, maxWidth: 52, alignItems: 'center', justifyContent: 'center' },
   ring: {
     borderWidth: 2,
     borderRadius: 999,

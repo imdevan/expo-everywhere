@@ -24,6 +24,9 @@ import { tap } from '@/lib/haptics';
 
 type Key = keyof SchemeColors;
 
+// Five presets plus one slot kept free for a custom color, so a row never wraps.
+const SLOTS = 6;
+
 const fields: { key: Key; label: string }[] = [
   { key: 'background', label: 'Background' },
   { key: 'foreground', label: 'Text' },
@@ -59,6 +62,19 @@ export function ThemeEditor() {
     foreground: colors.text,
   };
 
+  const swatchOptions = (key: Key) => {
+    const opts = colorPresets[scheme][key].map((p) => ({
+      value: p.color,
+      label: p.label,
+      color: p.color,
+    }));
+    const current = effective[key];
+    if (!opts.some((o) => o.value.toLowerCase() === current.toLowerCase())) {
+      opts.push({ value: current, label: 'Custom', color: current });
+    }
+    return opts;
+  };
+
   const set = (key: Key, value: string) =>
     setCustomColors((prev) => {
       const next: SchemeColors = { ...prev[scheme] };
@@ -84,6 +100,7 @@ export function ThemeEditor() {
         <Text variant="label">Highlight color</Text>
         <SwatchPicker
           accessibilityLabel="Highlight color"
+          slots={SLOTS}
           value={color}
           options={colorOptions}
           onChange={(next) => {
@@ -108,11 +125,8 @@ export function ThemeEditor() {
             accessibilityLabel={`${label} color`}
             value={effective[key]}
             ringColor={colors.text}
-            options={colorPresets[scheme][key].map((p) => ({
-              value: p.color,
-              label: p.label,
-              color: p.color,
-            }))}
+            slots={SLOTS}
+            options={swatchOptions(key)}
             onChange={(next) => {
               tap('light');
               set(key, next);
