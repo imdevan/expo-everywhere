@@ -38,7 +38,7 @@ export default function CounterScreen() {
   return (
     <Page
       title="Counter"
-      subtitle="Every press is saved to WatermelonDB, on-device."
+      subtitle="Data is saved on-device, via Watermelon DB."
       maxWidth={960}
     >
       <Grid columns={{ base: 1, lg: 2 }} gap={6}>

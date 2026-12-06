@@ -13,10 +13,11 @@ import { Appearance, useColorScheme } from 'react-native';
 import {
   type ColorScheme,
   type CustomColors,
-  defaultThemeColor,
+  defaultThemeColors,
   makeTheme,
   type Theme,
   type ThemeColor,
+  type ThemeColors,
   type ThemePreference,
 } from './tokens';
 
@@ -24,7 +25,8 @@ interface ThemeContextValue {
   theme: Theme;
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;
-  setColor: (color: ThemeColor) => void;
+  themeColors: ThemeColors;
+  setThemeColors: (next: ThemeColors | ((prev: ThemeColors) => ThemeColors)) => void;
   customColors: CustomColors;
   setCustomColors: (next: CustomColors | ((prev: CustomColors) => CustomColors)) => void;
 }
@@ -39,10 +41,10 @@ export interface ThemeProviderProps {
   preference?: ThemePreference;
   /** Called whenever the user picks a new preference — persist it here. */
   onPreferenceChange?: (preference: ThemePreference) => void;
-  /** Theme color loaded from storage. Changing it re-syncs the provider. */
-  color?: ThemeColor;
-  /** Called whenever the user picks a new theme color — persist it here. */
-  onColorChange?: (color: ThemeColor) => void;
+  /** Highlight colors (per scheme) loaded from storage. Changing it re-syncs the provider. */
+  themeColors?: ThemeColors;
+  /** Called whenever the user picks a new highlight color — persist it here. */
+  onThemeColorsChange?: (colors: ThemeColors) => void;
   /** User-picked background/text colors per scheme. Changing it re-syncs the provider. */
   customColors?: CustomColors;
   /** Called whenever the user edits custom colors — persist them here. */
@@ -50,25 +52,28 @@ export interface ThemeProviderProps {
 }
 
 /**
- * Three-state scheme (system / light / dark), a theme color whose light and
- * dark variants follow the active scheme, and optional user-picked background
- * and text colors per scheme. On native it also overrides
+ * Three-state scheme (system / light / dark), plus a highlight color and optional
+ * user-picked background and text colors, each chosen per scheme. On native it also overrides
  * `Appearance` so system UI (alerts, keyboards, pickers) matches the app.
  */
 export function ThemeProvider({
   children,
   preference: initial = 'system',
   onPreferenceChange,
-  color: initialColor = defaultThemeColor,
-  onColorChange,
+  themeColors: initialThemeColors = defaultThemeColors,
+  onThemeColorsChange,
   customColors: initialCustom = noCustomColors,
   onCustomColorsChange,
 }: ThemeProviderProps) {
   const [preference, setPreferenceState] = useState<ThemePreference>(initial);
   useEffect(() => setPreferenceState(initial), [initial]);
 
-  const [color, setColorState] = useState<ThemeColor>(initialColor);
-  useEffect(() => setColorState(initialColor), [initialColor]);
+  const [themeColors, setThemeColorsState] = useState<ThemeColors>(initialThemeColors);
+  const themeColorsRef = useRef(themeColors);
+  useEffect(() => {
+    themeColorsRef.current = initialThemeColors;
+    setThemeColorsState(initialThemeColors);
+  }, [initialThemeColors]);
 
   const [customColors, setCustomState] = useState<CustomColors>(initialCustom);
   // Latest value, so back-to-back updates (two taps before a re-render) compose.
@@ -100,12 +105,14 @@ export function ThemeProvider({
     [onPreferenceChange],
   );
 
-  const setColor = useCallback(
-    (next: ThemeColor) => {
-      setColorState(next);
-      onColorChange?.(next);
+  const setThemeColors = useCallback(
+    (next: ThemeColors | ((prev: ThemeColors) => ThemeColors)) => {
+      const value = typeof next === 'function' ? next(themeColorsRef.current) : next;
+      themeColorsRef.current = value;
+      setThemeColorsState(value);
+      onThemeColorsChange?.(value);
     },
-    [onColorChange],
+    [onThemeColorsChange],
   );
 
   const setCustomColors = useCallback(
@@ -120,14 +127,15 @@ export function ThemeProvider({
 
   const value = useMemo(
     () => ({
-      theme: makeTheme(scheme, color, customColors),
+      theme: makeTheme(scheme, themeColors, customColors),
       preference,
       setPreference,
-      setColor,
+      themeColors,
+      setThemeColors,
       customColors,
       setCustomColors,
     }),
-    [scheme, color, customColors, preference, setPreference, setColor, setCustomColors],
+    [scheme, themeColors, customColors, preference, setPreference, setThemeColors, setCustomColors],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
@@ -139,19 +147,35 @@ function useThemeContext(): ThemeContextValue {
   return ctx;
 }
 
-/** Typed design tokens for the active color scheme and theme color. */
+/** Typed design tokens for the active color scheme and highlight color. */
 export const useTheme = (): Theme => useThemeContext().theme;
 
 /** Current preferences and setters (for the settings screen). */
 export function useThemePreference() {
-  const { preference, setPreference, setColor, customColors, setCustomColors, theme } =
-    useThemeContext();
+  const {
+    preference,
+    setPreference,
+    themeColors,
+    setThemeColors,
+    customColors,
+    setCustomColors,
+    theme,
+  } = useThemeContext();
+  const { scheme } = theme;
+  /** Sets the highlight color for the active scheme only. */
+  const setColor = useCallback(
+    (next: ThemeColor) => setThemeColors((prev) => ({ ...prev, [scheme]: next })),
+    [setThemeColors, scheme],
+  );
   return {
     preference,
     setPreference,
-    scheme: theme.scheme,
+    scheme,
+    /** Highlight color of the active scheme. */
     color: theme.color,
     setColor,
+    themeColors,
+    setThemeColors,
     customColors,
     setCustomColors,
   };

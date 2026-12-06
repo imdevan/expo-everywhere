@@ -84,6 +84,13 @@ export type ThemeColorPreset = (typeof themeColors)[number];
 export type ThemeColor = ThemeColorPreset | `#${string}`;
 export const defaultThemeColor: ThemeColor = 'green';
 
+/** Highlight color chosen separately for light and dark mode. */
+export type ThemeColors = Record<ColorScheme, ThemeColor>;
+export const defaultThemeColors: ThemeColors = {
+  light: defaultThemeColor,
+  dark: defaultThemeColor,
+};
+
 export const isThemeColorPreset = (v: unknown): v is ThemeColorPreset =>
   typeof v === 'string' && (themeColors as readonly string[]).includes(v);
 
@@ -185,7 +192,7 @@ export const accents: Record<ThemeColorPreset, Record<ColorScheme, AccentSet>> =
 };
 
 /**
- * Accent set for a theme color in one scheme. Presets are hand-tuned; a custom
+ * Accent set for a highlight color in one scheme. Presets are hand-tuned; a custom
  * hex gets light and dark variants derived from it (nudged darker on light
  * backgrounds and lighter on dark ones when needed, so it stays visible).
  */
@@ -220,6 +227,20 @@ export function accentSet(
   };
 }
 
+/**
+ * Reads stored highlight colors. Accepts `{ light, dark }`, or a single color
+ * (what older versions saved), which then applies to both modes.
+ */
+export function parseThemeColors(value: unknown): ThemeColors {
+  if (isThemeColor(value)) return { light: value, dark: value };
+  if (!value || typeof value !== 'object') return defaultThemeColors;
+  const { light, dark } = value as Record<string, unknown>;
+  return {
+    light: isThemeColor(light) ? light : defaultThemeColor,
+    dark: isThemeColor(dark) ? dark : defaultThemeColor,
+  };
+}
+
 /** User-picked base colors for one scheme. Unset keys use the built-in palette. */
 export interface SchemeColors {
   background?: string;
@@ -245,7 +266,7 @@ export function parseCustomColors(value: unknown): CustomColors {
 }
 
 /**
- * Full palette for a color scheme: the theme color's accents, plus — when the
+ * Full palette for a color scheme: the highlight color's accents, plus — when the
  * user picked a custom background and/or text color — every neutral surface,
  * border and text tone derived from those two, so the whole UI stays consistent.
  */
@@ -396,6 +417,7 @@ export const layout = {
 
 export interface Theme {
   scheme: ColorScheme;
+  /** Highlight color of the active scheme. */
   color: ThemeColor;
   colors: Palette;
   spacing: typeof spacing;
@@ -406,12 +428,12 @@ export interface Theme {
 
 export const makeTheme = (
   scheme: ColorScheme,
-  color: ThemeColor = defaultThemeColor,
+  themeColors: ThemeColors = defaultThemeColors,
   custom?: CustomColors,
 ): Theme => ({
   scheme,
-  color,
-  colors: makePalette(scheme, color, custom?.[scheme]),
+  color: themeColors[scheme],
+  colors: makePalette(scheme, themeColors[scheme], custom?.[scheme]),
   spacing,
   radius,
   typography,

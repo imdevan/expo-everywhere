@@ -10,8 +10,8 @@ import { writeThemeBoot } from '@/lib/theme-boot';
 
 /** Keeps OS-level chrome (status/navigation bars, window, document) in sync with the app theme. */
 export function ThemeChrome() {
-  const { scheme, color, colors } = useTheme();
-  const { preference, customColors } = useThemePreference();
+  const { scheme, colors } = useTheme();
+  const { preference, themeColors, customColors } = useThemePreference();
   // Bars follow how light the background actually is, since custom colors can
   // put a light background in dark mode (or the reverse).
   const darkBg = luminance(colors.background) <= 0.4;
@@ -42,8 +42,8 @@ export function ThemeChrome() {
 
   // Web: remember the settings synchronously for the next page load (no flash).
   useEffect(
-    () => writeThemeBoot(preference, color, customColors),
-    [preference, color, customColors],
+    () => writeThemeBoot(preference, themeColors, customColors),
+    [preference, themeColors, customColors],
   );
 
   return (

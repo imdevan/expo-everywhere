@@ -4,7 +4,7 @@ import { localStorageKey } from '@nozbe/watermelondb/Database/LocalStorage';
 export type ThemePreference = 'system' | 'light' | 'dark';
 
 const THEME_KEY = localStorageKey<ThemePreference>('theme_preference');
-const THEME_COLOR_KEY = localStorageKey<string>('theme_color');
+const THEME_COLOR_KEY = localStorageKey<unknown>('theme_color');
 
 const isThemePreference = (v: unknown): v is ThemePreference =>
   v === 'system' || v === 'light' || v === 'dark';
@@ -23,15 +23,15 @@ export async function setThemePreference(db: Database, value: ThemePreference): 
 }
 
 /**
- * The theme color's name (e.g. `green`), or `null` if none was picked yet.
- * The UI package owns the list of valid names, so callers validate it.
+ * Highlight color(s) as stored, or `null` if none was picked yet: `{ light, dark }`,
+ * or a single name/hex from older versions. The UI package owns the valid
+ * values, so callers validate it (`parseThemeColors`).
  */
-export async function getThemeColor(db: Database): Promise<string | null> {
-  const value = await db.localStorage.get(THEME_COLOR_KEY);
-  return typeof value === 'string' && value ? value : null;
+export async function getThemeColor(db: Database): Promise<unknown> {
+  return (await db.localStorage.get(THEME_COLOR_KEY)) ?? null;
 }
 
-export async function setThemeColor(db: Database, value: string): Promise<void> {
+export async function setThemeColor(db: Database, value: unknown): Promise<void> {
   await db.localStorage.set(THEME_COLOR_KEY, value);
 }
 

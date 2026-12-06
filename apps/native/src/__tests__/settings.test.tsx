@@ -38,7 +38,7 @@ describe('Settings screen', () => {
     await waitFor(async () => expect(await getThemePreference(database)).toBe('light'));
   });
 
-  it('switches theme color for both light and dark, and persists it', async () => {
+  it('keeps a separate highlight color for light and dark, and persists both', async () => {
     await renderWithProviders(
       <>
         <SettingsScreen />
@@ -50,13 +50,21 @@ describe('Settings screen', () => {
     await fireEvent.press(screen.getByRole('radio', { name: 'Blue' }));
     expect(screen.getByTestId('color')).toHaveTextContent('blue');
     expect(screen.getByTestId('accent')).toHaveTextContent(accents.blue.light.accent);
-    await waitFor(async () => expect(await getThemeColor(database)).toBe('blue'));
 
+    // Dark mode is untouched, and gets its own pick.
     await fireEvent.press(screen.getByRole('radio', { name: 'Dark' }));
-    expect(screen.getByTestId('accent')).toHaveTextContent(accents.blue.dark.accent);
+    expect(screen.getByTestId('color')).toHaveTextContent('green');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Orange' }));
+    expect(screen.getByTestId('accent')).toHaveTextContent(accents.orange.dark.accent);
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Light' }));
+    expect(screen.getByTestId('color')).toHaveTextContent('blue');
+    await waitFor(async () =>
+      expect(await getThemeColor(database)).toEqual({ light: 'blue', dark: 'orange' }),
+    );
   });
 
-  it('accepts a custom hex theme color with light and dark variants', async () => {
+  it('accepts a custom hex highlight color per mode', async () => {
     await renderWithProviders(
       <>
         <SettingsScreen />
@@ -65,15 +73,18 @@ describe('Settings screen', () => {
     );
 
     await fireEvent.press(await screen.findByRole('radio', { name: 'Light' }));
-    await fireEvent.changeText(screen.getByLabelText('Theme color hex'), '#0a84ff');
+    await fireEvent.changeText(screen.getByLabelText('Highlight color hex'), '#0a84ff');
     expect(screen.getByTestId('color')).toHaveTextContent('#0A84FF');
     expect(screen.getByTestId('accent')).toHaveTextContent('#0A84FF');
     expect(screen.getByRole('radio', { name: 'Custom' })).toBeTruthy();
-    await waitFor(async () => expect(await getThemeColor(database)).toBe('#0A84FF'));
+    await waitFor(async () =>
+      expect(await getThemeColor(database)).toMatchObject({ light: '#0A84FF' }),
+    );
 
-    // A very dark pick is lifted in dark mode so it stays visible.
-    await fireEvent.changeText(screen.getByLabelText('Theme color hex'), '#101010');
+    // A very dark pick for dark mode is lifted so it stays visible.
     await fireEvent.press(screen.getByRole('radio', { name: 'Dark' }));
+    await fireEvent.changeText(screen.getByLabelText('Highlight color hex'), '#101010');
+    expect(screen.getByTestId('color')).toHaveTextContent('#101010');
     expect(screen.getByTestId('accent')).not.toHaveTextContent('#101010');
   });
 
@@ -104,6 +115,7 @@ describe('Settings screen', () => {
     await fireEvent.press(screen.getByRole('radio', { name: 'Dark' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Reset' }));
     expect(screen.getByTestId('background')).toHaveTextContent(palettes.dark.background);
+    expect(screen.getByTestId('color')).toHaveTextContent('green');
     await waitFor(async () => expect(await getThemeCustomColors(database)).toEqual({}));
   });
 

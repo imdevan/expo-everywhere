@@ -75,7 +75,7 @@ Set it under **Settings → Pages → Custom domain**. GitHub stores it in the P
 
 Pages can't set response headers, so the CSP is a `<meta>` tag defined in `apps/web/site.config.ts`. It matches the desktop policy: `'self'` only for scripts, data and workers, and no network access to other origins. `frame-ancestors` doesn't work in `<meta>`, so the site can be framed.
 
-The one exception is the small inline theme script in `apps/native/public/index.html` (Expo's HTML template for web). It paints the saved light/dark mode and theme color before the app's JS loads, so pages don't flash. The build adds its `sha256` hash to `script-src`, and Tauri hashes it for the desktop build. If you edit the script, both pick up the new hash on their own.
+The one exception is the small inline theme script in `apps/native/public/index.html` (Expo's HTML template for web). It paints the saved light/dark mode and highlight color before the app's JS loads, so pages don't flash. The build adds its `sha256` hash to `script-src`, and Tauri hashes it for the desktop build. If you edit the script, both pick up the new hash on their own.
 
 ## Where data lives
 

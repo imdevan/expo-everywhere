@@ -9,10 +9,10 @@ import {
 } from '@repo/db';
 import {
   type CustomColors,
-  defaultThemeColor,
-  isThemeColor,
+  defaultThemeColors,
   parseCustomColors,
-  type ThemeColor,
+  parseThemeColors,
+  type ThemeColors,
   ThemeProvider,
 } from '@repo/ui';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
@@ -26,26 +26,27 @@ import { ToastProvider } from './ToastProvider';
 
 interface ThemeSettings {
   preference: ThemePreference;
-  color: ThemeColor;
+  themeColors: ThemeColors;
   customColors: CustomColors;
 }
 
 async function loadThemeSettings(): Promise<ThemeSettings> {
-  const [preference, color, customColors] = await Promise.all([
+  const [preference, themeColors, customColors] = await Promise.all([
     getThemePreference(database),
     getThemeColor(database),
     getThemeCustomColors(database),
   ]);
   return {
     preference,
-    color: isThemeColor(color) ? color : defaultThemeColor,
+    themeColors: parseThemeColors(themeColors),
     customColors: parseCustomColors(customColors),
   };
 }
 
 const sameSettings = (a: ThemeSettings, b: ThemeSettings) =>
   a.preference === b.preference &&
-  a.color === b.color &&
+  a.themeColors.light === b.themeColors.light &&
+  a.themeColors.dark === b.themeColors.dark &&
   JSON.stringify(a.customColors) === JSON.stringify(b.customColors);
 
 /** All app-wide providers, in dependency order. */
@@ -66,7 +67,11 @@ export function AppProviders({ children, onReady }: { children: ReactNode; onRea
       .catch(() =>
         setSettings(
           (current) =>
-            current ?? { preference: 'system', color: defaultThemeColor, customColors: {} },
+            current ?? {
+              preference: 'system',
+              themeColors: defaultThemeColors,
+              customColors: {},
+            },
         ),
       );
   }, []);
@@ -74,7 +79,7 @@ export function AppProviders({ children, onReady }: { children: ReactNode; onRea
   const persistPreference = useCallback((next: ThemePreference) => {
     void setThemePreference(database, next);
   }, []);
-  const persistColor = useCallback((next: ThemeColor) => {
+  const persistThemeColors = useCallback((next: ThemeColors) => {
     void setThemeColor(database, next);
   }, []);
   const persistCustomColors = useCallback((next: CustomColors) => {
@@ -89,8 +94,8 @@ export function AppProviders({ children, onReady }: { children: ReactNode; onRea
         <ThemeProvider
           preference={settings.preference}
           onPreferenceChange={persistPreference}
-          color={settings.color}
-          onColorChange={persistColor}
+          themeColors={settings.themeColors}
+          onThemeColorsChange={persistThemeColors}
           customColors={settings.customColors}
           onCustomColorsChange={persistCustomColors}
         >

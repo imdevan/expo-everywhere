@@ -32,7 +32,7 @@ describe('backup', () => {
   it('round-trips export → clear → import', async () => {
     const db = await seed();
     await setThemePreference(db, 'light');
-    await setThemeColor(db, 'blue');
+    await setThemeColor(db, { light: 'blue', dark: 'pink' });
     await setThemeCustomColors(db, { dark: { background: '#000000' } });
     const before = await exportData(db);
     const text = serializeExport(before);
@@ -40,7 +40,7 @@ describe('backup', () => {
     await clearAllData(db);
     // Clearing keeps the theme and re-seeds a fresh default counter.
     expect(await getThemePreference(db)).toBe('light');
-    expect(await getThemeColor(db)).toBe('blue');
+    expect(await getThemeColor(db)).toEqual({ light: 'blue', dark: 'pink' });
     expect(await getThemeCustomColors(db)).toEqual({ dark: { background: '#000000' } });
     const fresh = await counters(db).query().fetch();
     expect(fresh.map((c) => c.value)).toEqual([0]);
