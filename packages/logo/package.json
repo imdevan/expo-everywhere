@@ -1,0 +1,18 @@
+{
+  "name": "@repo/logo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The app logo and the generator that turns it into every icon, splash, and favicon.",
+  "type": "module",
+  "scripts": {
+    "generate": "bun scripts/generate.ts",
+    "lint": "biome lint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "@types/node": "^24.0.0",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.3"
+  }
+}

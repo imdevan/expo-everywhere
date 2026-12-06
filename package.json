@@ -28,7 +28,8 @@
     "test": "turbo run test",
     "check": "turbo run lint typecheck test",
     "version:set": "bun scripts/set-version.ts",
-    "rename": "bun scripts/rename.ts"
+    "rename": "bun scripts/rename.ts",
+    "generate:logo-assets": "bun run --cwd packages/logo generate"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

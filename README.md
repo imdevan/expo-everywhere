@@ -42,6 +42,7 @@ bun run build:web      # GitHub Pages PWA into apps/web/dist (set WEB_BASE_URL, 
 bun run preview:web    # build + serve it locally under the base path
 bun run version:set 1.2.0
 bun run rename --name "My App" --id com.acme.myapp
+bun generate:logo-assets  # every icon, splash and favicon from packages/logo
 ```
 
 ## Layout
@@ -54,6 +55,7 @@ apps/
 packages/
   db/         WatermelonDB schema, models, migrations, repository, backup/import
   ui/         Theme tokens + provider, layout containers, primitives
+  logo/       The app logo + generator for all icons, splash, favicons
   tsconfig/   Shared strict TS configs
   lint-config/ Shared Biome config
 ```
@@ -66,6 +68,7 @@ packages/
 - [Desktop notes: where data lives, routing, permissions](docs/desktop.md)
 - [Web app: GitHub Pages deploy, env vars, PWA, where data lives](docs/web.md)
 - [Manual QA checklist](docs/qa.md)
+- [Changing the logo and app icons](packages/logo/README.md)
 - [Design decisions](plan/exploration.md)
 
 ## License

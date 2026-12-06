@@ -63,7 +63,7 @@ Set it under **Settings → Pages → Custom domain**. GitHub stores it in the P
 ## PWA
 
 - **Manifest:** `manifest.webmanifest`, with name, description, icons (192/512, plus 512 as maskable), `display: standalone`, and `start_url`/`scope`/`id` set to the base URL.
-- **Icons:** `apps/web/public/icons`, generated from `apps/native/assets/images/icon.png`. After changing the app icon, run `bun run --cwd apps/web icons` (needs ImageMagick). The icon has to be full-bleed, with its artwork inside the central 80% circle, because it doubles as the maskable icon.
+- **Icons:** `apps/web/public/icons`, generated from the logo in `packages/logo` by `bun generate:logo-assets` (see [packages/logo](../packages/logo/README.md)). They're full-bleed with the mark well inside the central 80% circle, because they double as the maskable icon.
 - **Head tags:** the manifest link, `theme-color` for light and dark (updated at runtime to follow the in-app theme), `apple-touch-icon`, iOS standalone meta, description, canonical URL, and Open Graph/Twitter tags.
 - **Service worker** (`apps/web/src/sw.js`, generated into `dist/sw.js`):
   - Precaches the whole export on first visit, so the app works offline after that.
