@@ -63,20 +63,23 @@ export default function SettingsScreen() {
 
   return (
     <Page title="Settings">
-      <Section title="Appearance" description="System follows your device's light/dark setting.">
+      <Section title="Mode" description="System follows your device's light/dark setting.">
+        <SegmentedControl
+          accessibilityLabel="Theme"
+          value={preference}
+          options={themeOptions}
+          onChange={(next) => {
+            tap('light');
+            setPreference(next);
+          }}
+        />
+      </Section>
+
+      <Section
+        title="Theme"
+        description="Background and text are set separately for light and dark mode."
+      >
         <Stack gap={4}>
-          <Stack gap={2}>
-            <Text variant="label">Mode</Text>
-            <SegmentedControl
-              accessibilityLabel="Theme"
-              value={preference}
-              options={themeOptions}
-              onChange={(next) => {
-                tap('light');
-                setPreference(next);
-              }}
-            />
-          </Stack>
           <Stack gap={1}>
             <Text variant="label">Theme color</Text>
             <SwatchPicker
